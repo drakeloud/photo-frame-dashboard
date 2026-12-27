@@ -23,3 +23,12 @@ scripts/si006-webview-overlay/build/
 
 # Locally compiled MI86 app_process helper; source only is published.
 /mi86-home-build/
+
+# Household files, built apps (they contain the household's names) and signing keys.
+*.local.json*
+/family*.json
+/links*.json
+.env*
+*.apk
+*.keystore
+/dashboard/*.zip

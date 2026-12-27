@@ -9,5 +9,11 @@ export default defineConfig({
     target: 'chrome106',
     cssTarget: 'chrome61',
   },
-  server: { host: true },
+  // This computer only: the dev server would otherwise hand the private files below to anyone on
+  // the network. The deny list replaces Vite's own, so its defaults are repeated.
+  server: {
+    host: '127.0.0.1',
+    fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/links.local.json', '**/server/.cache/**'] },
+  },
+  preview: { host: '127.0.0.1' },
 });

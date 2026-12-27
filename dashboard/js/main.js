@@ -12,4 +12,5 @@ import './views/photos.js';
 import './views/control.js';
 import './views/agents.js';
 import './views/ambient.js';
+import './live/index.js'; // your household, when family.local.json exists
 import './diag.js';

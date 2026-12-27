@@ -182,5 +182,5 @@
     V.el.querySelector('.h-hero-slot').innerHTML = hero();
     if (n.getMinutes() === 0) { V.el.querySelector('.h-weather').innerHTML = weather(); V.el.querySelector('.h-lanes').innerHTML = lanes(); }
   });
-  App.on('data', function () { if (App.current === 'home') paint(); });
+  App.on('data', function () { if (V.el && App.current === 'home') paint(); });
 })();

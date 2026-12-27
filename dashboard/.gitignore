@@ -2,3 +2,11 @@ node_modules
 dist
 .wrangler
 kiosk/build
+# Your household: names, city, private calendar and album links. Never commit these.
+*.local.*
+*.local *
+/family*.json
+/links*.json
+/server/state.json
+.env*
+server/.cache

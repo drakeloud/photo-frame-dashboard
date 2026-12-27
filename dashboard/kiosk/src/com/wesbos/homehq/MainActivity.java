@@ -443,6 +443,7 @@ public class MainActivity extends Activity {
         || u.getPort() != LOCAL_PORT) return null;
     String path = u.getPath();
     if (path == null || path.isEmpty()) path = "/";
+    if (path.startsWith("/live/")) return live().answer(u);
     if (path.endsWith("/")) path += "index.html";
     Map<String, String> headers = new HashMap<>();
     headers.put("Cache-Control", "no-cache");
@@ -456,6 +457,13 @@ public class MainActivity extends Activity {
       Log.w(TAG, "No bundled file for " + path);
       return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", headers, null);
     }
+  }
+
+  private LiveFeeds liveFeeds;
+
+  private synchronized LiveFeeds live() {
+    if (liveFeeds == null) liveFeeds = new LiveFeeds(this);
+    return liveFeeds;
   }
 
   static String mimeFor(String path) {
